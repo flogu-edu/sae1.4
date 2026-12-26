@@ -1,0 +1,25 @@
+CATEGORIE: _id_categorie, libelle_categorie
+APPARTENIR, 11 PRODUIT, 0N CATEGORIE
+PRODUIT: _id_produit, nom_produit, nature_produit, poids_g, longueur_mm, inclusions, fourrage, prix_vente_ht, stock_actuel
+CONCERNER, 01 PRODUIT, 01 REGLE_REAPPRO
+REGLE_REAPPRO: _id_regle, seuil_declenchement, stock_maximum
+
+PACKAGING: _id_packaging, libelle_packaging
+CONDITIONNER, 0N PRODUIT, 0N PACKAGING
+PROPOSER, 0N PRODUIT, 0N PARTENAIRE: prix_achat_ht, delai_livraison_j
+LIGNE_PROD: _id_ligne, nom_ligne, capacite_min, capacite_t_an
+FABRIQUER, 0N PRODUIT, 0N LIGNE_PROD
+
+COMMANDE_CLIENT: _id_cmd_cli, date_cmd, date_liv_prevue, date_liv_reelle, note_satisfaction, commentaire, statut
+COMMANDER_CLI, 1N PRODUIT, 0N COMMANDE_CLIENT: qte, pu_ht
+PASSER_CLI, 0N PARTENAIRE, 11 COMMANDE_CLIENT
+PARTENAIRE: _id_partenaire, raison_sociale, role_tiers, contact, email, tel, adresse, cp, ville, pays, classe_age
+CIBLER, 0N ACTION_CO, 0N PARTENAIRE
+
+ACTION_CO: _id_action, nom_action, type_action, date_debut, date_fin, budget
+PROMOUVOIR, 0N PRODUIT, 0N ACTION_CO
+:
+:
+COMMANDE_FOURN: _id_cmd_fourn, date_cmd, date_liv_prevue, date_liv_reelle, statut
+PASSER_FOURN, 0N PARTENAIRE, 11 COMMANDE_FOURN
+CONTENIR_FOURN, 1N PRODUIT, 0N COMMANDE_FOURN: qte, pu_achat_ht

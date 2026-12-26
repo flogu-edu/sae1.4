@@ -1,0 +1,120 @@
+Table CATEGORIE {
+  id_categorie int [pk]
+  libelle_categorie varchar
+}
+
+Table REGLE_REAPPRO {
+  id_regle int [pk]
+  seuil_declenchement int
+  stock_maximum int
+}
+
+Table PACKAGING {
+  id_packaging int [pk]
+  libelle_packaging varchar
+}
+
+Table LIGNE_PROD {
+  id_ligne int [pk]
+  nom_ligne varchar
+  capacite_min int
+  capacite_t_an decimal
+}
+
+Table PARTENAIRE {
+  id_partenaire int [pk]
+  raison_sociale varchar
+  role_tiers varchar
+  contact varchar
+  email varchar
+  tel varchar
+  adresse varchar
+  cp varchar
+  ville varchar
+  pays varchar
+  classe_age varchar
+}
+
+Table ACTION_CO {
+  id_action int [pk]
+  nom_action varchar
+  type_action varchar
+  date_debut date
+  date_fin date
+  budget decimal
+}
+
+Table PRODUIT {
+  id_produit int [pk]
+  nom_produit varchar
+  nature_produit varchar
+  poids_g int
+  longueur_mm int
+  inclusions varchar
+  fourrage varchar
+  prix_vente_ht decimal
+  stock_actuel int
+  id_categorie int [ref: > CATEGORIE.id_categorie]
+  id_regle int [ref: - REGLE_REAPPRO.id_regle]
+}
+
+Table COMMANDE_CLIENT {
+  id_cmd_cli int [pk]
+  date_cmd date
+  date_liv_prevue date
+  date_liv_reelle date
+  note_satisfaction int
+  commentaire text
+  statut varchar
+  id_partenaire int [ref: > PARTENAIRE.id_partenaire]
+}
+
+Table COMMANDE_FOURN {
+  id_cmd_fourn int [pk]
+  date_cmd date
+  date_liv_prevue date
+  date_liv_reelle date
+  statut varchar
+  id_partenaire int [ref: > PARTENAIRE.id_partenaire]
+}
+
+Table CONDITIONNER {
+  id_produit int [pk, ref: > PRODUIT.id_produit]
+  id_packaging int [pk, ref: > PACKAGING.id_packaging]
+}
+
+Table FABRIQUER {
+  id_produit int [pk, ref: > PRODUIT.id_produit]
+  id_ligne int [pk, ref: > LIGNE_PROD.id_ligne]
+}
+
+Table PROPOSER {
+  id_produit int [pk, ref: > PRODUIT.id_produit]
+  id_partenaire int [pk, ref: > PARTENAIRE.id_partenaire]
+  prix_achat_ht decimal
+  delai_livraison_j int
+}
+
+Table COMMANDER_CLI {
+  id_produit int [pk, ref: > PRODUIT.id_produit]
+  id_cmd_cli int [pk, ref: > COMMANDE_CLIENT.id_cmd_cli]
+  qte int
+  pu_ht decimal
+}
+
+Table CONTENIR_FOURN {
+  id_produit int [pk, ref: > PRODUIT.id_produit]
+  id_cmd_fourn int [pk, ref: > COMMANDE_FOURN.id_cmd_fourn]
+  qte int
+  pu_achat_ht decimal
+}
+
+Table CIBLER {
+  id_action int [pk, ref: > ACTION_CO.id_action]
+  id_partenaire int [pk, ref: > PARTENAIRE.id_partenaire]
+}
+
+Table PROMOUVOIR {
+  id_produit int [pk, ref: > PRODUIT.id_produit]
+  id_action int [pk, ref: > ACTION_CO.id_action]
+}
